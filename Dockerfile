@@ -10,8 +10,8 @@ COPY . .
 ARG VITE_API_URL
 ARG VITE_API_DOCS_PATH
 
-RUN --mount=type=secret,id=vite_api_key \
-    VITE_API_KEY="$(cat /run/secrets/vite_api_key)" npm run build
+RUN --mount=type=secret,id=VITE_API_KEY \
+    VITE_API_KEY="$(cat /run/secrets/VITE_API_KEY)" npm run build
 
 FROM node:20-alpine
 
