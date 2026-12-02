@@ -2,10 +2,15 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-COPY package*.json .
-RUN npm ci --omit=dev
+COPY package*.json ./
+RUN npm ci
 
 COPY . .
+
+ARG VITE_API_URL
+ARG VITE_API_DOCS_PATH
+ARG VITE_API_KEY
+
 RUN npm run build
 
 FROM node:20-alpine
