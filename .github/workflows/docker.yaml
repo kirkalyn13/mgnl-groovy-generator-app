@@ -1,4 +1,4 @@
-name: Build and Publish Docker Image 🐋
+name: Build Docker Image 🐋
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
 
 jobs:
   build:
+    name: Build Docker Image
     runs-on: ubuntu-latest
     permissions:
       contents: read
